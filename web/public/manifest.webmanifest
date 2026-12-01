@@ -1,0 +1,12 @@
+{
+  "name": "우리들의 작은 시골마을",
+  "short_name": "시골마을",
+  "description": "가족끼리 함께 쓰는 작은 시골마을",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6ecd6",
+  "theme_color": "#6fa75c",
+  "icons": [
+    { "src": "/sprites/house.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

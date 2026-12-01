@@ -12,14 +12,16 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "concurrently -n server,web -c green,yellow \"npm:dev:server\" \"npm:dev:web\"",
+    "dev": "npm run assets && concurrently -n server,web -c green,yellow \"npm:dev:server\" \"npm:dev:web\"",
     "dev:server": "npm run dev --workspace server",
     "dev:web": "npm run dev --workspace web",
-    "build": "npm run sprites && npm run build --workspace web",
+    "build": "npm run assets && npm run build --workspace web",
     "sprites": "node tools/sprites/build.mjs",
     "start": "node server/src/index.js",
     "test": "node --test server/test/*.test.js",
-    "screenshots": "node tools/screenshots.mjs"
+    "screenshots": "node tools/screenshots.mjs",
+    "assets": "node tools/sprites/build.mjs && node tools/fonts.mjs",
+    "fonts": "node tools/fonts.mjs"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

@@ -12,3 +12,4 @@ npm-debug.log*
 coverage/
 test-results/
 playwright-report/
+web/public/fonts/
