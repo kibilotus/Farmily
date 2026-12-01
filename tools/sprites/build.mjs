@@ -121,5 +121,46 @@ function scene(width, height, body, sky = '#bfe3f5') {
   write('empty_plate', scene(W, H, body, '#f7efdc'));
 }
 
+
+// ── README 용 스프라이트 시트 / 팔레트 ──────────────────
+{
+  const names = Object.keys(SPRITES).filter((n) => !n.endsWith('_tile'));
+  const cols = 8;
+  const cell = 26;
+  const rows = Math.ceil((names.length + CHARACTERS.length) / cols);
+  const W = cols * cell + 8;
+  const H = rows * cell + 8;
+  let body = '';
+  const all = [
+    ...names.map((n) => ({ rows: SPRITES[n], colors: PALETTE })),
+    ...CHARACTERS.map((c) => ({
+      rows: c.hat ? VILLAGER_HAT : VILLAGER,
+      colors: { ...PALETTE, H: c.hair, X: c.shirt, Z: c.shade, A: c.hat ?? '#000000' },
+    })),
+  ];
+  all.forEach((sprite, index) => {
+    const x = 4 + (index % cols) * cell + 5;
+    const y = 4 + Math.floor(index / cols) * cell + 5;
+    body += place(sprite.rows, sprite.colors, x, y, 1);
+  });
+  write('sheet', scene(W, H, body, '#f6ecd6'));
+}
+
+{
+  const entries = Object.entries(PALETTE);
+  const cols = 8;
+  const cell = 18;
+  const rows = Math.ceil(entries.length / cols);
+  const W = cols * cell + 4;
+  const H = rows * cell + 4;
+  let body = '';
+  entries.forEach(([, color], index) => {
+    const x = 2 + (index % cols) * cell;
+    const y = 2 + Math.floor(index / cols) * cell;
+    body += `<rect x="${x}" y="${y}" width="${cell - 2}" height="${cell - 2}" fill="${color}" stroke="#2a2118" stroke-width="1"/>`;
+  });
+  write('palette', scene(W, H, body, '#f6ecd6'));
+}
+
 writeFileSync(resolve(ROOT, 'web/src/sprites.generated.json'), `${JSON.stringify(manifest, null, 2)}\n`);
 console.log(`🌾 스프라이트 ${manifest.items.length}개 + 캐릭터 ${manifest.characters.length}종 생성 완료`);

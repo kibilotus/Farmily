@@ -1,0 +1,14 @@
+node_modules
+**/node_modules
+web/dist
+data
+.git
+.github
+docs/images
+*.sqlite*
+.env
+.env.*
+!.env.example
+npm-debug.log*
+test-results
+playwright-report

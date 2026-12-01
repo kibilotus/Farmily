@@ -1,0 +1,24 @@
+# Docker 없이 Node 로 바로 돌릴 때 쓰는 systemd 유닛
+#   sudo cp deploy/farmily.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now farmily
+[Unit]
+Description=우리들의 작은 시골마을 (Farmily)
+After=network.target
+
+[Service]
+Type=simple
+User=farmily
+WorkingDirectory=/opt/farmily
+EnvironmentFile=/opt/farmily/.env
+ExecStart=/usr/bin/node server/src/index.js
+Restart=always
+RestartSec=5
+# 보안 강화 옵션
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/farmily/data
+
+[Install]
+WantedBy=multi-user.target

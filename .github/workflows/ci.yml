@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+jobs:
+  test:
+    name: 테스트와 빌드
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: 의존성 설치
+        run: npm ci
+
+      - name: 백엔드 테스트
+        run: npm test
+
+      - name: 프론트엔드 빌드
+        run: npm run build
+
+      - name: 운영 모드 기동 확인
+        run: |
+          DATABASE_FILE=./data/ci.sqlite PORT=4555 node server/src/index.js &
+          for i in $(seq 1 20); do
+            if curl -sf http://127.0.0.1:4555/api/health > /dev/null; then
+              echo "서버가 정상적으로 떴습니다."
+              curl -s http://127.0.0.1:4555/api/health
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "서버가 뜨지 않았습니다." && exit 1
