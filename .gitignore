@@ -1,0 +1,14 @@
+node_modules/
+dist/
+data/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+.env
+.env.local
+.DS_Store
+npm-debug.log*
+coverage/
+test-results/
+playwright-report/

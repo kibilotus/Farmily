@@ -1,0 +1,82 @@
+{
+  "items": [
+    "carrot",
+    "tomato",
+    "milk",
+    "fish",
+    "egg",
+    "soap",
+    "rice",
+    "plate",
+    "basket",
+    "crate",
+    "mailbox",
+    "sign",
+    "pin",
+    "chicken",
+    "coffee",
+    "noodle",
+    "house",
+    "tree",
+    "flower",
+    "seedling",
+    "clock",
+    "heart",
+    "bubble",
+    "star",
+    "scroll",
+    "grass_tile",
+    "plank_tile",
+    "fence"
+  ],
+  "characters": [
+    {
+      "id": "farmer_green",
+      "label": "초록 밀짚모자",
+      "shirt": "#6fa75c",
+      "file": "char_farmer_green.svg"
+    },
+    {
+      "id": "farmer_red",
+      "label": "빨강 밀짚모자",
+      "shirt": "#d9574e",
+      "file": "char_farmer_red.svg"
+    },
+    {
+      "id": "villager_blue",
+      "label": "파랑 마을주민",
+      "shirt": "#8fc4e8",
+      "file": "char_villager_blue.svg"
+    },
+    {
+      "id": "villager_pink",
+      "label": "분홍 마을주민",
+      "shirt": "#eca0bb",
+      "file": "char_villager_pink.svg"
+    },
+    {
+      "id": "villager_purple",
+      "label": "보라 마을주민",
+      "shirt": "#a394d6",
+      "file": "char_villager_purple.svg"
+    },
+    {
+      "id": "villager_yellow",
+      "label": "노랑 마을주민",
+      "shirt": "#f2cf63",
+      "file": "char_villager_yellow.svg"
+    },
+    {
+      "id": "farmer_sky",
+      "label": "하늘 밀짚모자",
+      "shirt": "#eaf5fc",
+      "file": "char_farmer_sky.svg"
+    },
+    {
+      "id": "villager_brown",
+      "label": "갈색 마을주민",
+      "shirt": "#b07a46",
+      "file": "char_villager_brown.svg"
+    }
+  ]
+}
